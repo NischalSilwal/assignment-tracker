@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}{{ assignment.title }} | Assignment Tracker{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ assignment.title }}</h1>
+    <p class="subtitle">Course: {{ assignment.course|default:"—" }}</p>
+  </div>
+  <div class="head-actions">
+    <a class="btn" href="{% url 'assignment:update' assignment.pk %}">Edit</a>
+    <a class="btn btn-danger-ghost" href="{% url 'assignment:delete' assignment.pk %}">Delete</a>
+  </div>
+</div>
+
+<div class="card detail-card">
+  <div class="detail-grid">
+    <div class="detail-item">
+      <span class="detail-label">Status</span>
+      <span class="badge badge-{{ assignment.status|slugify }}">{{ assignment.status }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Due Date</span>
+      <span class="{% if assignment.is_overdue %}overdue-date{% endif %}">{{ assignment.due_date }}</span>
+      {% if assignment.is_overdue %}<p class="overdue-note">⚠️ This assignment is past its due date.</p>{% endif %}
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Created</span>
+      <span>{{ assignment.created_at|date:"M j, Y · g:i a" }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Last Updated</span>
+      <span>{{ assignment.updated_at|date:"M j, Y · g:i a" }}</span>
+    </div>
+  </div>
+
+  <div class="detail-description">
+    <span class="detail-label">Description</span>
+    <p>{{ assignment.description|default:"No description provided." }}</p>
+  </div>
+
+  <a class="btn" href="{% url 'assignment:list' %}">← Back to list</a>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Delete {{ assignment.title }} | Assignment Tracker{% endblock %}
+
+{% block content %}
+<div class="card confirm-card">
+  <h1>Delete this assignment?</h1>
+  <p>
+    You are about to permanently delete
+    <strong>{{ assignment.title }}</strong>
+    ({{ assignment.course|default:"no course" }}).
+    This action cannot be undone.
+  </p>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-actions confirm-actions">
+      <button type="submit" class="btn btn-danger">Yes, delete it</button>
+      <a class="btn" href="{% url 'assignment:detail' assignment.pk %}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

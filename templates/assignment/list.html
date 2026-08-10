@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Assignments | Assignment Tracker{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Assignments</h1>
+    <p class="subtitle">{{ assignments|length }} assignment{{ assignments|length|pluralize }}</p>
+  </div>
+  <a class="btn btn-primary" href="{% url 'assignment:create' %}">+ New Assignmentss</a>
+</div>
+
+{% if assignments %}
+  <div class="card table-card">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Course</th>
+          <th>Due Date</th>
+          <th>Status</th>
+          <th class="actions-col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for assignment in assignments %}
+          <tr>
+            <td>
+              <a class="title-link" href="{% url 'assignment:detail' assignment.pk %}">{{ assignment.title }}</a>
+              {% if assignment.is_overdue %}<span class="overdue-tag">Overdue</span>{% endif %}
+            </td>
+            <td>{{ assignment.course|default:"—" }}</td>
+            <td class="{% if assignment.is_overdue %}overdue-date{% endif %}">{{ assignment.due_date }}</td>
+            <td><span class="badge badge-{{ assignment.status|slugify }}">{{ assignment.status }}</span></td>
+            <td class="actions-col">
+              <a class="btn btn-small" href="{% url 'assignment:detail' assignment.pk %}">View</a>
+              <a class="btn btn-small" href="{% url 'assignment:update' assignment.pk %}">Edit</a>
+              <a class="btn btn-small btn-danger-ghost" href="{% url 'assignment:delete' assignment.pk %}">Delete</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="card empty-state">
+    <p>No assignments yet. Create your first one!</p>
+    <a class="btn btn-primary" href="{% url 'assignment:create' %}">+ New Assignment</a>
+  </div>
+{% endif %}
+{% endblock %}
